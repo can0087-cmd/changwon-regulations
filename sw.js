@@ -1,10 +1,10 @@
 /* Increment RELEASE when changing app-shell files. Catalog uses network-first. */
-const RELEASE = '2026-12-02-pwa-1';
+const RELEASE = '2026-12-02-school-sync-1';
 const PREFIX = 'cwnu-regulations-' + self.registration.scope;
 const CACHE = PREFIX + RELEASE;
 const ROOT = self.registration.scope;
 const SHELL = ['index.html','style.css','app.js','engine.js','pwa.js','pwa.css',
-  'manifest.webmanifest','install.html','offline.html','icons/icon-192.png',
+  'manifest.webmanifest','sync-report.html','install.html','offline.html','icons/icon-192.png',
   'icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png'];
 const urlFor = path => new URL(path, ROOT).href;
 const META = urlFor('__pwa_catalog_saved__');
@@ -65,4 +65,3 @@ self.addEventListener('fetch', event => {
     event.respondWith(fetch(request).catch(async()=> (await caches.open(CACHE)).match(urlFor('offline.html'))));
   }
 });
-

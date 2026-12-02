@@ -52,8 +52,13 @@ def stage(data):
     if len(aa)<len(prior)*.7:warnings.append('조문 수가 30% 이상 감소했습니다. 전문 여부를 반드시 확인하세요.')
     digest=hashlib.sha256(raw).hexdigest(); sid=secrets.token_hex(12)
     new=copy.deepcopy(old);new.update({'version':str(effective)+' 승인본','effective':str(effective),'source':'sources/'+old['id']+'-'+digest[:16]+ext,'offset':0,'start':1,'end':len(pp),'pageKind':'section' if ext=='.hwpx' else 'page','articles':aa,'pages':[{'page':n,'text':t} for n,t in pp],'sha256':digest,'approvedBy':data['reviewer'].strip(),'reason':data['reason'].strip()})
-    oldtext='\n'.join(p['text'] for p in old['pages']);diff='\n'.join(difflib.unified_diff(oldtext.splitlines(),text.splitlines(),fromfile='기존 수록본',tofile='업로드 전문',lineterm=''))
+    oldtext='\n'.join(p['text'] for p in (old['articles']+old['pages'] if old.get('sourceKind')=='official-html' else old['pages']));diff='\n'.join(difflib.unified_diff(oldtext.splitlines(),text.splitlines(),fromfile='기존 수록본',tofile='업로드 전문',lineterm=''))
     PENDING[sid]={'new':new,'old':old,'raw':raw,'digest':hashlib.sha256((ROOT/'data/catalog.json').read_bytes()).hexdigest()}
+    # A replacement PDF/HWPX is a locally approved source, not the previously collected HTML.
+    new['sourceKind']='approved-file'
+    new['status']='official'
+    for key in ('statusNote','officialUrl','officialHistory','retrievedAt','revised','sourceSha256','historyLabels'):
+        new.pop(key,None)
     return {'stage':sid,'name':old['name'],'oldCount':len(prior),'newCount':len(aa),'added':added,'removed':removed,'changed':sorted(changed),'warnings':warnings,'diff':diff,'text':text,'pageKind':new['pageKind']}
 def approve(data):
     if data.get('confirmed') is not True:raise ValueError('원문 및 변경 내용 확인이 필요합니다.')
@@ -94,4 +99,3 @@ if __name__=='__main__':
     print('Local admin running. Close this window to stop.',flush=True)
     webbrowser.open(url)
     server.serve_forever()
-

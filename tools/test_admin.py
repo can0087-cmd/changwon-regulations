@@ -10,14 +10,16 @@ with tempfile.TemporaryDirectory() as td:
     a.ROOT=build.ROOT=Path(td)
     (a.ROOT/'data').mkdir();(a.ROOT/'sources').mkdir();build.save(db)
     r=next(r for r in db['rules'] if r['id']=='r0248')
-    raw=(real/r['source']).read_bytes()
+    fixture=next((h for h in r.get('history',[]) if h['source'].endswith('.pdf')),r)
+    raw=(real/fixture['source']).read_bytes()
     data={'rule':r['id'],'kind':'full','effective':'2026-08-01','reviewer':'TEST','reason':'test only','filename':'test.pdf','content':base64.b64encode(raw).decode()}
     before=(a.ROOT/'data/catalog.json').read_bytes();stage=a.stage(data)
     assert (a.ROOT/'data/catalog.json').read_bytes()==before,'preview must not mutate'
     assert stage['newCount']==12
     a.approve({'stage':stage['stage'],'confirmed':True});after=a.load()
     new=next(x for x in after['rules'] if x['id']==r['id'])
-    assert len(new['history'])==1 and new['history'][0]['articles']==r['articles']
+    assert len(new['history'])==len(r.get('history',[]))+1 and new['history'][-1]['articles']==r['articles']
+    assert new['sourceKind']=='approved-file' and 'retrievedAt' not in new
     assert [x for x in after['rules'] if x['id']!=r['id']]==[x for x in db['rules'] if x['id']!=r['id']]
     assert (a.ROOT/new['source']).read_bytes()==raw
     for field,value in [('kind','partial'),('rule','r0009'),('effective','2099-01-01'),('effective','2020-01-01')]:
@@ -35,4 +37,3 @@ with tempfile.TemporaryDirectory() as td:
     except ValueError:pass
     else:raise AssertionError('error response must reject')
 print('Approval isolation, history, partial/mismatch/date rejection, HWPX, law parser: passed')
-

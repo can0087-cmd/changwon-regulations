@@ -1,0 +1,2 @@
+.pwa-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 18px;margin:24px 0 0;border:1px solid #cadce7;border-radius:9px;background:#fff}.pwa-bar p{margin:0;font-size:14px;color:#4d687a;flex:1;min-width:200px}.pwa-actions{display:flex;gap:8px;flex-wrap:wrap}.pwa-bar [hidden]{display:none}.pwa-note{font-size:14px;color:#765220}.install-steps{padding-left:24px}.install-steps li{margin:14px 0}@media(display-mode:standalone){body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}}
+

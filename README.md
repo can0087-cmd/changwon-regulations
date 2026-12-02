@@ -35,3 +35,10 @@ Settings → Pages → Deploy from a branch → main → /(root) → Save.
 node tools/test_search.cjs
 py -3 tools/test_admin.py
 ```
+
+## 홈 화면 설치 (PWA)
+
+공개 HTTPS 주소를 Chrome/Edge 또는 Safari에서 열어 설치합니다. 자세한 절차는 `install.html`을 확인하세요. 첫 접속 때 오프라인 준비가 끝난 후 저장된 텍스트를 검색할 수 있습니다. PDF와 외부 법령은 저장하지 않습니다. GitHub판의 PDF는 공개 승인 대기 상태입니다.
+
+화면 파일 변경 시 `sw.js`의 RELEASE를 변경하세요. 검색 데이터는 온라인에서 다시 열 때 조회하며 연결 실패 시 저장본임을 표시합니다. 관리자 페이지와 승인 API는 캐시하지 않습니다.
+

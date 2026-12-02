@@ -1,0 +1,28 @@
+{
+  "baseline": "2026-08-01",
+  "rules": 172,
+  "articles": 3008,
+  "originalPages": 968,
+  "indexedPageRange": [
+    9,
+    968
+  ],
+  "originalSha256": "eb822268ef9c0101d4437b58e94f3b5985e8821a99d041b902cc68f946085be7",
+  "splitPdfMaxBytes": 6697121,
+  "knownSourceIssues": [
+    {
+      "rule": "r0766",
+      "page": 771,
+      "issue": "원본에 제33조가 두 번 기재됨; 원문 보존"
+    }
+  ],
+  "splitPageContentComparison": "960/960 passed",
+  "apiProbe": {
+    "date": "2026-11-23",
+    "OC": "official sample test",
+    "status": 200,
+    "bodyResult": "사용자 정보 검증에 실패하였습니다.",
+    "Access-Control-Allow-Origin": null,
+    "scope": "오류 응답만 확인; 승인 계정 CORS 미검증"
+  }
+}
